@@ -63,6 +63,12 @@ public class SslPropsEnvironmentPostProcessor
     private static final String PREFIX = "ssl.props";
     private int order = DEFAULT_ORDER;
 
+    /**
+     * Default constructor for the {@code SslPropsEnvironmentPostProcessor} class.
+     */
+    public SslPropsEnvironmentPostProcessor() {
+    }
+
     @Override
     public int getOrder() {
         return order;

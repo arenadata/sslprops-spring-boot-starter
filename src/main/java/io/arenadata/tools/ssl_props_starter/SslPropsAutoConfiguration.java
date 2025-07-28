@@ -20,6 +20,16 @@ package io.arenadata.tools.ssl_props_starter;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * Auto-configuration class for managing SSL-related properties.
+ */
 @Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties(SslPropsProperties.class)
-public class SslPropsAutoConfiguration { }
+public class SslPropsAutoConfiguration {
+
+    /**
+     * Default constructor for the SslPropsAutoConfiguration class.
+     */
+    public SslPropsAutoConfiguration() {
+    }
+}

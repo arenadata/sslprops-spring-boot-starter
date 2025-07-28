@@ -22,6 +22,9 @@ import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.ConstructorBinding;
 
+/**
+ * Configuration properties class for managing SSL-related settings.
+ */
 @Data
 @ConfigurationProperties(prefix = "ssl.props")
 public final class SslPropsProperties {
@@ -35,6 +38,19 @@ public final class SslPropsProperties {
     private final String keyStorePassword;
     private final String keyStoreType;
 
+    /**
+     * Constructs a new instance of the SslPropsProperties class with the specified SSL-related property values.
+     *
+     * @param enabled whether SSL is enabled.
+     * @param override whether SSL settings should override existing configuration.
+     * @param bundle the name of the SSL bundle.
+     * @param trustStore the path to the trust store file.
+     * @param keyStore the path to the key store file.
+     * @param trustStorePassword the password for accessing the trust store.
+     * @param trustStoreType the type of trust store (e.g., JKS, PKCS12).
+     * @param keyStorePassword the password for accessing the key store.
+     * @param keyStoreType the type of key store (e.g., JKS, PKCS12).
+     */
     @ConstructorBinding
     public SslPropsProperties(Boolean enabled,
                               Boolean override,
