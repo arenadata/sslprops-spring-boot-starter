@@ -10,7 +10,7 @@
     </parent>
     <groupId>io.arenadata.tools</groupId>
     <artifactId>sslprops-spring-boot-starter</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.1-SNAPSHOT</version>
     <name>SSL Props Spring Boot Starter</name>
     <description>Spring Boot starter that exposes ssl.props.* as JVM system properties</description>
     <url>https://github.com/arenadata/sslprops-spring-boot-starter</url>
@@ -229,6 +229,11 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven-surefire-plugin.version}</version>
+                <configuration>
+                    <argLine>
+                        -XX:+EnableDynamicAgentLoading
+                    </argLine>
+                </configuration>
             </plugin>
         </plugins>
     </build>

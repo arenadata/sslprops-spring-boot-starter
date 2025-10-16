@@ -40,7 +40,7 @@ import java.util.stream.Stream;
  * processed after other configurations, such as those related to vaults, if applicable.
  * <p>
  * Configuration options:
- * - ssl.props.enabled: Enables or disables the processor. Default is true.
+ * - ssl.props.enabled: Enables or disables the processor. Default is false.
  * - ssl.props.override: If true, clears pre-existing SSL system properties before applying new ones. Default is false.
  * - ssl.props.bundle: Specifies a predefined SSL bundle configuration to apply. Default is null.
  * <p>
@@ -87,15 +87,15 @@ public class SslPropsEnvironmentPostProcessor
     public void postProcessEnvironment(ConfigurableEnvironment env,
                                        SpringApplication app) {
 
-        // Check if SSL property processing is enabled, default is true
-        if (!env.getProperty(PREFIX + ".enabled", Boolean.class, true)) {
+        // Check if SSL property processing is enabled, default is false
+        Boolean enabled = env.getProperty(PREFIX + ".enabled", Boolean.class, false);
+        if (!enabled) {
             return;
         }
 
         // Check if existing system properties should be overridden
         // If true, clear all existing SSL system properties
-        boolean override = env.getProperty(PREFIX + ".override",
-                Boolean.class, false);
+        boolean override = env.getProperty(PREFIX + ".override", Boolean.class, false);
         if (override) {
             System.clearProperty("javax.net.ssl.trustStore");
             System.clearProperty("javax.net.ssl.trustStorePassword");
