@@ -1,5 +1,5 @@
 # META-INF/spring.factories
-org.springframework.boot.env.EnvironmentPostProcessor=\
+org.springframework.boot.EnvironmentPostProcessor=\
 io.arenadata.tools.ssl_props_starter.SslPropsEnvironmentPostProcessor
 
 org.springframework.boot.autoconfigure.AutoConfiguration=\
