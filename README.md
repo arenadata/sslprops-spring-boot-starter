@@ -11,12 +11,12 @@ This Spring Boot starter automatically converts application properties prefixed 
 - Automatic conversion of `ssl.props.*` configuration properties to JVM system properties
 - Spring Boot auto-configuration support
 - Minimal dependencies and lightweight implementation
-- Compatible with Spring Boot 3.5.x
+- Compatible with Spring Boot 4.x
 
 ## Requirements
 
 - Java 17 or higher
-- Spring Boot 3.5.x
+- Spring Boot 4.x
 
 ## Installation
 
@@ -28,7 +28,7 @@ Add the following dependency to your `pom.xml`:
 <dependency>
     <groupId>io.arenadata.tools</groupId>
     <artifactId>sslprops-spring-boot-starter</artifactId>
-    <version>1.0.1</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 
@@ -37,7 +37,7 @@ Add the following dependency to your `pom.xml`:
 Add the following to your `build.gradle`:
 
 ```groovy
-implementation 'io.arenadata.tools:sslprops-spring-boot-starter:1.0.0'
+implementation 'io.arenadata.tools:sslprops-spring-boot-starter:2.0.0'
 ```
 
 ## Examples
